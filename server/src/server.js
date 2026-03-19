@@ -37,8 +37,26 @@ app.delete("/api/delete", (req, res) => {
     res.send("delete end point")
 })
 
-app.listen(PORT, () => {
-    console.log("server is running on port: ", PORT)
-    connectDB()
-})
+//1
+//app.listen(PORT, () => {
+//    console.log("server is running on port: ", PORT)
+//    connectDB()
+//})
+
+//2
+connectDB()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`Server is running on port: ${PORT}`)
+        })
+    })
+    .catch((err) => {
+        console.error("Failed to connect to mongo db: ", err)
+        process.exit(1)
+    })
+
+//app.listen(PORT, () => {
+//    console.log("server is running on port: ", PORT)
+//    connectDB()
+//})
 
